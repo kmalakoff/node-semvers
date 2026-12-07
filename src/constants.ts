@@ -5,7 +5,7 @@ const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : 
 
 // The shipped seed: written at build time by scripts/generate-cache.mjs and only ever read at run
 // time, so loadSync works on a fresh install. Refreshes go to the home folder (lib/cacheFolders.ts).
-export const CACHE_PATH = path.join(__dirname, '..', '..', '.cache');
+export const SEED_PATH = path.join(__dirname, '..', '..', 'data');
 export const DISTS_URL = 'https://nodejs.org/dist/index.json';
 export const SCHEDULES_URL = 'https://raw.githubusercontent.com/nodejs/Release/master/schedule.json';
 

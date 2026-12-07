@@ -1,7 +1,7 @@
 import path from 'path';
 
 import { isAbsolute } from '../compat.ts';
-import { CACHE_FORMAT, CACHE_PATH } from '../constants.ts';
+import { CACHE_FORMAT, SEED_PATH } from '../constants.ts';
 
 export interface CacheFolders {
   cachePath: string;
@@ -15,6 +15,6 @@ export interface CacheFolders {
 export default function cacheFolders(cachePath: string | undefined, home: string | null | undefined): CacheFolders {
   if (cachePath) return { cachePath };
 
-  if (typeof home !== 'string' || !home || !isAbsolute(home)) return { cachePath: CACHE_PATH, error: new Error(`node-semvers: no usable home folder ("${home || ''}"); pass the cachePath option`) };
-  return { cachePath: path.join(home, '.node-semvers', 'cache', CACHE_FORMAT), seedPath: CACHE_PATH, home };
+  if (typeof home !== 'string' || !home || !isAbsolute(home)) return { cachePath: SEED_PATH, error: new Error(`node-semvers: no usable home folder ("${home || ''}"); pass the cachePath option`) };
+  return { cachePath: path.join(home, '.node-semvers', 'cache', CACHE_FORMAT), seedPath: SEED_PATH, home };
 }

@@ -10,7 +10,7 @@ import cacheOptions from '../../src/lib/cacheOptions.ts';
 import { rmRecursive, tmpdir } from '../lib/compat.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
-const SEED_PATH = path.join(__dirname, '..', '..', '.cache');
+const SEED_PATH = path.join(__dirname, '..', '..', 'data');
 
 describe('home folder cache', () => {
   const home = path.join(tmpdir(), `home-${process.pid}`);

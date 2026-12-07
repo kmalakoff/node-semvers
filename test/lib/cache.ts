@@ -6,7 +6,7 @@ import url from 'url';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..', '..');
-const SEED_PATH = path.join(ROOT, '.cache');
+const SEED_PATH = path.join(ROOT, 'data');
 
 export default function useCache(suite: string): string {
   const cachePath = path.join(ROOT, '.tmp', `cache-${suite}-${process.pid}`);

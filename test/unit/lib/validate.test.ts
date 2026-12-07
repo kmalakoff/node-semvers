@@ -6,7 +6,7 @@ import { DISTS_URL, SCHEDULES_URL } from '../../../src/constants.ts';
 import { validateIndex, validateSchedule } from '../../../src/lib/validate.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
-const SEED_PATH = path.join(__dirname, '..', '..', '..', '.cache');
+const SEED_PATH = path.join(__dirname, '..', '..', '..', 'data');
 
 function seedBody(endpoint: string): unknown {
   const files = fs.readdirSync(SEED_PATH);

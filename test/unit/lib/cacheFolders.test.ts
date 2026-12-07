@@ -1,6 +1,6 @@
 import assert from 'assert';
 import path from 'path';
-import { CACHE_FORMAT, CACHE_PATH } from '../../../src/constants.ts';
+import { CACHE_FORMAT, SEED_PATH } from '../../../src/constants.ts';
 import cacheFolders from '../../../src/lib/cacheFolders.ts';
 
 const HOME = path.resolve('/home/someone');
@@ -22,7 +22,7 @@ describe('lib/cacheFolders', () => {
   it('an absolute home gives the home folder plus the seed', () => {
     const folders = cacheFolders(undefined, HOME);
     assert.equal(folders.cachePath, path.join(HOME, '.node-semvers', 'cache', CACHE_FORMAT));
-    assert.equal(folders.seedPath, CACHE_PATH);
+    assert.equal(folders.seedPath, SEED_PATH);
     assert.equal(folders.home, HOME);
     assert.equal(folders.error, undefined);
   });
@@ -42,7 +42,7 @@ describe('lib/cacheFolders', () => {
     const [name, home] = unusable[index];
     it(`${name} reads the seed and errors for refreshes`, () => {
       const folders = cacheFolders(undefined, home);
-      assert.equal(folders.cachePath, CACHE_PATH);
+      assert.equal(folders.cachePath, SEED_PATH);
       assert.equal(folders.seedPath, undefined);
       assert.ok(folders.error);
       assert.equal(folders.error?.message, `node-semvers: no usable home folder ("${home || ''}"); pass the cachePath option`);

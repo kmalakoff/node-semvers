@@ -33,7 +33,7 @@
   },
   "files": [
     "dist",
-    ".cache"
+    "data"
   ],
   "scripts": {
     "build": "tsds build",
