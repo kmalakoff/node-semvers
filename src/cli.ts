@@ -38,9 +38,17 @@ function printHelp(name: string): void {
   console.log('- stable       Backwards-compatible alias for "lts"');
   console.log('- [expression] Engine and semver module expression like "10.1.x || >=12.0.0"');
   console.log('');
+  console.log('Range tokens (--range, for an expression that matches many releases):');
+  console.log('- patch        Every release (the default, same as no range)');
+  console.log('- minor        The newest release of each minor');
+  console.log('- major        The newest release of each major');
+  console.log('- lts          Only releases of long-term lines in the release schedule');
+  console.log('- even, odd    Only majors of that parity (0.x by minor); not the same as lts');
+  console.log('Use at most one of patch, minor, major, and not both even and odd, for example "major,lts".');
+  console.log('');
   console.log('Options:');
   console.log('  -p, --path <path>    Path within version including raw for unprocessed version');
-  console.log('  -r, --range <range>  Range type of major, minor, or patch with filters of lts, even, odd');
+  console.log('  -r, --range <range>  Comma-separated range tokens (see Range tokens)');
   console.log('  -n, --now <date>     Use a specific time as a Date.parse');
   console.log('  -v, --version        Show version number');
   console.log('  -h, --help           Show this help message');

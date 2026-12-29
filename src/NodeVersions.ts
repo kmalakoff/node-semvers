@@ -6,11 +6,10 @@ import { DISTS_URL, SCHEDULES_URL } from './constants.ts';
 import cacheError from './lib/cacheError.ts';
 import cacheFolders, { type CacheFolders } from './lib/cacheFolders.ts';
 import cacheOptions from './lib/cacheOptions.ts';
-import { major, minor } from './lib/keyFunctions.ts';
-import { even, odd } from './lib/lineFunctions.ts';
 import match from './lib/match.ts';
 import normalizeSchedule from './lib/normalizeSchedule.ts';
 import normalizeVersion from './lib/normalizeVersion.ts';
+import parseRange from './lib/parseRange.ts';
 import parseExpression from './parseExpression/index.ts';
 
 import type { LoadError, LoadOptions, ResolveOptions, Schedule, ScheduleRawMap, Version, VersionRaw } from './types.ts';
@@ -42,8 +41,14 @@ export default class NodeVersions {
     for (const name in schedule) this.schedules.push(normalizeSchedule(name, schedule[name]));
     this.schedules = this.schedules.sort((a, b) => (semver.gt(semver.coerce(a.semver)?.version ?? '0.0.0', semver.coerce(b.semver)?.version ?? '0.0.0') ? 1 : -1));
 
+    let firstLts = Infinity;
+    for (let index = 0; index < this.schedules.length; index++) {
+      const lts = this.schedules[index].lts;
+      if (lts) firstLts = Math.min(firstLts, +lts);
+    }
+
     this.versions = [];
-    for (let index = 0; index < versions.length; index++) this.versions.push(normalizeVersion(versions[index], this.schedules));
+    for (let index = 0; index < versions.length; index++) this.versions.push(normalizeVersion(versions[index], this.schedules, firstLts));
     this.versions = this.versions.sort((a, b) => (semver.gt(a.semver, b.semver) ? -1 : 1));
   }
 
@@ -99,6 +104,8 @@ export default class NodeVersions {
     if (typeof expression !== 'string') return null;
     expression = expression.trim();
 
+    const filters = parseRange(options.range);
+
     // single result, try a match
     const query = parseExpression.call(this, expression, options.now || new Date());
     if (query) {
@@ -115,22 +122,13 @@ export default class NodeVersions {
     }
 
     // filtered expression
-    const range = options.range || '';
-    const filters: { lts: boolean; key: ((v: Version) => string) | undefined; line: ((v: Version) => boolean) | undefined } = {
-      lts: !!~range.indexOf('lts'),
-      key: undefined,
-      line: undefined,
-    };
-    filters.key = ~range.indexOf('major') ? major : ~range.indexOf('minor') ? minor : undefined;
-    filters.line = ~range.indexOf('even') ? even : ~range.indexOf('odd') ? odd : undefined;
-
     const results: unknown[] = [];
     const founds: Record<string, boolean> = {};
 
     for (let index = 0; index < this.versions.length; index++) {
       const test = this.versions[index];
       if (options.now && options.now < test.date) continue;
-      if (filters.lts && !test.lts) continue;
+      if (filters.lts && !test.longTerm) continue;
       if (filters.line && !filters.line(test)) continue;
       if (!semver.satisfies(test.semver, expression)) continue;
       if (filters.key) {

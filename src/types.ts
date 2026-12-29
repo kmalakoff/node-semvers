@@ -57,6 +57,8 @@ export interface Version {
   minor: number;
   patch: number;
   lts: string | false;
+  /** On a long-term line of the release schedule: the `lts` range filter selects it. */
+  longTerm: boolean;
   date: Date;
   raw: VersionRaw;
   codename: string;

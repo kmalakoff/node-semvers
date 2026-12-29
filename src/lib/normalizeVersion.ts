@@ -1,6 +1,6 @@
 import type { Schedule, Version, VersionRaw } from '../types.ts';
 
-export default function normalizeVersion(raw: VersionRaw, schedules: Schedule[]): Version {
+export default function normalizeVersion(raw: VersionRaw, schedules: Schedule[], firstLts: number): Version {
   const dash = raw.version.indexOf('-');
   const core = dash < 0 ? raw.version.substr(1) : raw.version.substring(1, dash);
   const prerelease = dash < 0 ? '' : raw.version.substr(dash);
@@ -14,6 +14,7 @@ export default function normalizeVersion(raw: VersionRaw, schedules: Schedule[])
     minor: +parts[1],
     patch: +parts[2],
     lts: raw.lts,
+    longTerm: false,
     date: new Date(raw.date),
     raw: raw,
   } as Version;
@@ -26,6 +27,8 @@ export default function normalizeVersion(raw: VersionRaw, schedules: Schedule[])
       break;
     }
   }
+  // firstLts: earliest lts date in the schedule, Infinity when none; long-term = has an lts date or began before it
+  if (schedule) version.longTerm = !!schedule.lts || (firstLts !== Infinity && +schedule.start < firstLts);
   if (schedule && raw.lts) version.codename = schedule.codename || '';
   return version;
 }

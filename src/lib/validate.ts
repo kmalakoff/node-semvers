@@ -19,7 +19,7 @@ export function validateIndex(body: unknown): VersionRaw[] {
     if (!isObject(entry) || typeof entry.version !== 'string' || entry.version.charAt(0) !== 'v') throw new Error(`version entry ${index} is not a version`);
     let valid: string | null = null;
     try {
-      valid = semver.valid(normalizeVersion(entry as unknown as VersionRaw, []).semver);
+      valid = semver.valid(normalizeVersion(entry as unknown as VersionRaw, [], Infinity).semver);
     } catch (_) {
       valid = null;
     }

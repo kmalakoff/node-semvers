@@ -129,7 +129,7 @@ describe('resolve', () => {
 
       it('>=0.6 (lts)', () => {
         const versions = semvers?.resolve('>=0.6', { now, range: 'lts' });
-        assert.equal((versions as string[]).length, 116);
+        assert.equal((versions as string[]).length, 280);
         for (let index = 0; index < (versions as string[]).length; index++) {
           assert.ok(major((versions as string[])[index]) % 2 === 0);
         }
@@ -158,7 +158,7 @@ describe('resolve', () => {
 
       it('>=0.6 (range major,lts)', () => {
         const versions = semvers?.resolve('>=0.6', { now, range: 'major,lts' });
-        assert.equal((versions as string[]).length, 5);
+        assert.equal((versions as string[]).length, 9);
         for (let index = 0; index < (versions as string[]).length; index++) {
           assert.ok(major((versions as string[])[index]) % 2 === 0);
         }
@@ -187,7 +187,7 @@ describe('resolve', () => {
 
       it('>=0.6 (range minor,lts)', () => {
         const versions = semvers?.resolve('>=0.6', { now, range: 'minor,lts' });
-        assert.equal((versions as string[]).length, 38);
+        assert.equal((versions as string[]).length, 184);
         for (let index = 0; index < (versions as string[]).length; index++) {
           assert.ok(major((versions as string[])[index]) % 2 === 0);
         }
@@ -216,7 +216,7 @@ describe('resolve', () => {
 
       it('>=0.6 (range patch,lts)', () => {
         const versions = semvers?.resolve('>=0.6', { now, range: 'patch,lts' });
-        assert.equal((versions as string[]).length, 116);
+        assert.equal((versions as string[]).length, 280);
         for (let index = 0; index < (versions as string[]).length; index++) {
           assert.ok(major((versions as string[])[index]) % 2 === 0);
         }

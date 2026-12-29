@@ -2,6 +2,18 @@
 
 All notable changes to node-semvers are documented here.
 
+## [1.10.0] - 2026-12-29
+
+### Changed
+
+- The `lts` range now selects every release of a long-term line in Node's release schedule: lines with an `lts` date, plus the lines before the first one (`0.8`, `0.10`, `0.12`). Before, it selected only releases that `index.json` marks as LTS. For `>=0.8`, `major,lts` now returns the same list as `major,even`, and `lts` alone returns every release of those lines. Lines missing from the schedule are not long-term.
+- Range strings are checked. An unknown token, two of `major`/`minor`/`patch`, or `even` with `odd` now throws an error naming the problem instead of being ignored. An empty range behaves as before.
+
+### Added
+
+- `Version.longTerm`, true for releases of a long-term line.
+- The README documents every range token and how they combine, and `nsv --help` lists them.
+
 ## [1.9.3] - 2026-12-28
 
 ### Fixed

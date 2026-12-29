@@ -285,7 +285,7 @@ describe('cli', () => {
           )
             .split('\n')
             .slice(0, -1);
-          assert.deepEqual(versions.length, 116);
+          assert.deepEqual(versions.length, 280);
           for (let index = 0; index < versions.length; index++) {
             assert.ok(major(versions[index]) % 2 === 0);
           }
@@ -358,7 +358,7 @@ describe('cli', () => {
           )
             .split('\n')
             .slice(0, -1);
-          assert.deepEqual(versions.length, 5);
+          assert.deepEqual(versions.length, 9);
           for (let index = 0; index < versions.length; index++) {
             assert.ok(major(versions[index]) % 2 === 0);
           }
@@ -431,7 +431,7 @@ describe('cli', () => {
           )
             .split('\n')
             .slice(0, -1);
-          assert.deepEqual(versions.length, 38);
+          assert.deepEqual(versions.length, 184);
           for (let index = 0; index < versions.length; index++) {
             assert.ok(major(versions[index]) % 2 === 0);
           }
@@ -504,7 +504,7 @@ describe('cli', () => {
           )
             .split('\n')
             .slice(0, -1);
-          assert.deepEqual(versions.length, 116);
+          assert.deepEqual(versions.length, 280);
           for (let index = 0; index < versions.length; index++) {
             assert.ok(major(versions[index]) % 2 === 0);
           }
