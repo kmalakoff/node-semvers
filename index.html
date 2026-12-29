@@ -26,11 +26,53 @@
 </code><button type="button">Copy</button></pre>
 
 <p>The resolved version names and LTS schedule change as Node.js publishes releases. The <code>nsv</code> executable accepts the same expressions, for example <code>nsv 'lts/*'</code> or <code>nsv '&gt;=18'</code>.</p>
+<h2 id="ranges" class="tsd-anchor-link">Ranges<a href="#ranges" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>An expression that matches many releases (<code>&gt;=0.8</code>, <code>10.x || 12.x</code>) returns all of them, oldest first. The <code>range</code> option (<code>--range</code> for <code>nsv</code>) narrows or thins that list with comma-separated tokens:</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>patch</code></td>
+<td>Every release. The same as no range.</td>
+</tr>
+<tr>
+<td><code>minor</code></td>
+<td>The newest release of each minor</td>
+</tr>
+<tr>
+<td><code>major</code></td>
+<td>The newest release of each major (each <code>0.x</code> minor counts as a major)</td>
+</tr>
+<tr>
+<td><code>lts</code></td>
+<td>Only releases of long-term lines</td>
+</tr>
+<tr>
+<td><code>even</code></td>
+<td>Only majors that are even (<code>0.x</code> by its minor)</td>
+</tr>
+<tr>
+<td><code>odd</code></td>
+<td>Only majors that are odd (<code>0.x</code> by its minor)</td>
+</tr>
+</tbody>
+</table>
+<p>Pick at most one of <code>patch</code>, <code>minor</code>, <code>major</code> to group, and add <code>lts</code> and/or one of <code>even</code> or <code>odd</code> to filter. The filters apply first, then the grouping keeps the newest release of each group. An unknown token, two groupings, or <code>even,odd</code> together throws an error naming the problem.</p>
+<p>A long-term line is one whose entry in Node's release schedule has an <code>lts</code> date, or that began before the first line that has one: <code>0.8</code>, <code>0.10</code>, <code>0.12</code>, <code>4</code>, <code>6</code>, each later even line, and every line from 27. A line missing from the schedule is not long-term.</p>
+<pre><code class="js"><span class="hl-3">semvers</span><span class="hl-1">.</span><span class="hl-0">resolve</span><span class="hl-1">(</span><span class="hl-2">&#39;&gt;=0.8&#39;</span><span class="hl-1">, { </span><span class="hl-3">range:</span><span class="hl-1"> </span><span class="hl-2">&#39;major,lts&#39;</span><span class="hl-1"> }); </span><span class="hl-6">// newest release of each long-term line</span><br/><span class="hl-3">semvers</span><span class="hl-1">.</span><span class="hl-0">resolve</span><span class="hl-1">(</span><span class="hl-2">&#39;&gt;=0.8&#39;</span><span class="hl-1">, { </span><span class="hl-3">range:</span><span class="hl-1"> </span><span class="hl-2">&#39;lts&#39;</span><span class="hl-1"> }); </span><span class="hl-6">// every release of those lines</span><br/><span class="hl-3">semvers</span><span class="hl-1">.</span><span class="hl-0">resolve</span><span class="hl-1">(</span><span class="hl-2">&#39;&gt;=0.8&#39;</span><span class="hl-1">, { </span><span class="hl-3">range:</span><span class="hl-1"> </span><span class="hl-2">&#39;minor,even&#39;</span><span class="hl-1"> }); </span><span class="hl-6">// newest of each minor, even majors only</span>
+</code><button type="button">Copy</button></pre>
+
+<p><code>nsv '&gt;=0.8' --range major,lts</code> prints the first list. The <code>lts</code> and <code>lts/&lt;name&gt;</code> expressions above name one version and are not affected by <code>range</code>.</p>
 <h2 id="release-schedule" class="tsd-anchor-link">Release schedule<a href="#release-schedule" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>From Node 27 on, Node publishes one major a year (<a href="https://github.com/nodejs/Release/blob/main/README.md">nodejs/Release</a>). Each line is Alpha for six months, Current from April, and LTS from October, odd or even.</p>
 <ul>
 <li>Alpha releases (for example <code>v27.0.0-alpha.0.1.0</code>) are never chosen by <code>lts</code>, <code>latest</code>, a major such as <code>27</code>, or a range such as <code>&gt;=20</code>. Only the exact version string selects one.</li>
-<li>The <code>even</code> and <code>odd</code> range filters stay literal major parity. They do not mean LTS: odd lines are LTS from 27.</li>
+<li>The <code>even</code> and <code>odd</code> range filters stay literal major parity. They do not mean LTS: odd lines are LTS from 27. Use the <code>lts</code> range token for long-term lines.</li>
 <li><code>latest</code> and <code>lts</code> follow the dates in the release schedule at the time given by <code>now</code>, so <code>lts</code> is <code>v24.x</code> until <code>v26</code> becomes LTS.</li>
 </ul>
 <h2 id="cache" class="tsd-anchor-link">Cache<a href="#cache" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -56,6 +98,7 @@
 <div class="tsd-accordion-details"><a href="#node-semvers"><span>node-<wbr/>semvers</span></a>
 <ul>
 <li><a href="#usage"><span>Usage</span></a></li>
+<li><a href="#ranges"><span>Ranges</span></a></li>
 <li><a href="#release-schedule"><span>Release schedule</span></a></li>
 <li><a href="#cache"><span>Cache</span></a></li></ul></div></details></div>
 <div class="site-menu">
