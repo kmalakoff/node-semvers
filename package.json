@@ -49,7 +49,7 @@
     "fetch-json-cache": "^1.9.0",
     "getopts-compat": "^2.2.5",
     "homedir-polyfill": "^1.0.3",
-    "semver": "5.7.2"
+    "semver": "5.7.3"
   },
   "devDependencies": {
     "@types/mocha": "*",
@@ -62,7 +62,7 @@
     "mkdirp-classic": "^0.5.2",
     "node-version-use": "*",
     "pinkie-promise": "*",
-    "rollup": "^4.53.4",
+    "rollup": "^5.2.1",
     "ts-dev-stack": "*",
     "tsds-config": "^1.0.4"
   },
