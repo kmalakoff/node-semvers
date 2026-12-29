@@ -11,7 +11,10 @@ import isNaN from './lib/isNaN.ts';
 const isArray = Array.isArray || ((x) => Object.prototype.toString.call(x) === '[object Array]');
 
 const ERROR_CODE = 11;
-const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const isCJS = typeof require !== 'undefined' && require !== global.require;
+const __dirname = path.dirname(typeof __filename !== 'undefined' && __filename !== global.__filename ? __filename : url.fileURLToPath(import.meta.url));
 
 function getVersion(): string {
   const pkgPath = path.join(__dirname, '..', '..', 'package.json');
@@ -118,7 +121,7 @@ export default (argv: string[], name?: string): void => {
 };
 
 function loadIndex(callback: (err: Error | null, NodeVersions?: typeof NodeVersionsClass) => void): void {
-  if (typeof require === 'undefined') {
+  if (!isCJS) {
     import('./index.js').then((mod) => callback(null, mod.default || mod)).catch((err) => callback(err instanceof Error ? err : new Error(String(err))));
   } else {
     try {
