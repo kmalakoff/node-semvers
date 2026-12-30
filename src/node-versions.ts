@@ -3,14 +3,14 @@ import semver from 'semver';
 
 import { homedir } from './compat.ts';
 import { DISTS_URL, SCHEDULES_URL } from './constants.ts';
-import cacheError from './lib/cacheError.ts';
-import cacheFolders, { type CacheFolders } from './lib/cacheFolders.ts';
-import cacheOptions from './lib/cacheOptions.ts';
+import cacheError from './lib/cache-error.ts';
+import cacheFolders, { type CacheFolders } from './lib/cache-folders.ts';
+import cacheOptions from './lib/cache-options.ts';
 import match from './lib/match.ts';
-import normalizeSchedule from './lib/normalizeSchedule.ts';
-import normalizeVersion from './lib/normalizeVersion.ts';
-import parseRange from './lib/parseRange.ts';
-import parseExpression from './parseExpression/index.ts';
+import normalizeSchedule from './lib/normalize-schedule.ts';
+import normalizeVersion from './lib/normalize-version.ts';
+import parseRange from './lib/parse-range.ts';
+import parseExpression from './parse-expression/index.ts';
 
 import type { LoadError, LoadOptions, ResolveOptions, Schedule, ScheduleRawMap, Version, VersionRaw } from './types.ts';
 

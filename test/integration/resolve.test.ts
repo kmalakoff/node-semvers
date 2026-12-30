@@ -4,7 +4,7 @@ delete process.env.NODE_OPTIONS;
 import assert from 'assert';
 import NodeVersions, { type Version } from 'node-semvers';
 import Pinkie from 'pinkie-promise';
-import parseExpression from '../../src/parseExpression/index.ts';
+import parseExpression from '../../src/parse-expression/index.ts';
 import useCache from '../lib/cache.ts';
 
 function major(version: string) {

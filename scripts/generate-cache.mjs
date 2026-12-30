@@ -16,7 +16,7 @@ import fs from 'fs';
 import { head } from 'get-file-compat';
 import path from 'path';
 import { DISTS_URL, SCHEDULES_URL, SEED_PATH } from '../dist/esm/constants.js';
-import NodeVersions from '../dist/esm/NodeVersions.js';
+import NodeVersions from '../dist/esm/node-versions.js';
 
 await NodeVersions.load({ cachePath: SEED_PATH });
 

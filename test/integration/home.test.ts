@@ -5,8 +5,8 @@ import fs from 'fs';
 import path from 'path';
 import url from 'url';
 import { CACHE_FORMAT, DISTS_URL } from '../../src/constants.ts';
-import cacheFolders from '../../src/lib/cacheFolders.ts';
-import cacheOptions from '../../src/lib/cacheOptions.ts';
+import cacheFolders from '../../src/lib/cache-folders.ts';
+import cacheOptions from '../../src/lib/cache-options.ts';
 import { rmRecursive, tmpdir } from '../lib/compat.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));

@@ -6,7 +6,7 @@ import url from 'url';
 import type NodeVersionsClass from './index.ts';
 import type { LoadOptions, ResolveOptions } from './index.ts';
 // biome-ignore lint/suspicious/noShadowRestrictedNames: Legacy
-import isNaN from './lib/isNaN.ts';
+import isNaN from './lib/is-na-n.ts';
 
 const isArray = Array.isArray || ((x) => Object.prototype.toString.call(x) === '[object Array]');
 

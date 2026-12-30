@@ -1,10 +1,10 @@
 import assert from 'assert';
 import Cache from 'fetch-json-cache';
 import fs from 'fs';
-import http from 'http';
 import path from 'path';
-import cacheError from '../../../src/lib/cacheError.ts';
+import cacheError from '../../../src/lib/cache-error.ts';
 import { mkdirRecursive, rmRecursive, tmpdir } from '../../lib/compat.ts';
+import { startServer } from '../../lib/server.ts';
 
 const isWindows = process.platform === 'win32';
 
@@ -18,7 +18,7 @@ function fsError(code: string, syscall: string | undefined, errPath: string): Fs
   return err;
 }
 
-describe('lib/cacheError', () => {
+describe('lib/cache-error', () => {
   const root = path.join(tmpdir(), `cacheError-${process.pid}`);
   const home = path.join(root, 'home');
   const folder = path.join(home, '.node-semvers', 'cache', 'v1');
@@ -72,25 +72,23 @@ describe('lib/cacheError', () => {
     });
 
     // The fetch succeeds against a local server, so the write is what fails, whichever way the OS refuses it
-    (+process.versions.node.split('.')[0] === 0 ? it.skip : it)('a real Cache refused by a regular file is rewritten', (done) => {
+    it('a real Cache refused by a regular file is rewritten', (done) => {
       const file = path.join(root, 'b-file');
       fs.writeFileSync(file, 'x');
       const target = path.join(file, 'cache');
-      const server = http.createServer((_req, res) => {
-        res.writeHead(200, { 'content-type': 'application/json', etag: '"local"' });
-        res.end(JSON.stringify([{ version: 'v20.1.0', date: '2023-05-03', lts: false }]));
-      });
-      server.listen(0, '127.0.0.1', () => {
-        const port = (server.address() as { port: number }).port;
-        new Cache(target).get(`http://127.0.0.1:${port}/index.json`, (raw) => {
-          server.close();
-          assert.ok(raw, 'expected the write to fail');
-          const err = cacheError(raw as Error, target, file) as FsError;
-          assert.notEqual(err, raw);
-          assert.equal(err.cause, raw);
-          assert.ok(err.message.indexOf(target) >= 0, err.message);
-          assert.ok(err.message.indexOf('cachePath') >= 0, err.message);
-          done();
+      const routes = { '*': { headers: { 'content-type': 'application/json', etag: '"local"' }, body: JSON.stringify([{ version: 'v20.1.0', date: '2023-05-03', lts: false }]) } };
+      startServer(routes, (startErr, server) => {
+        if (startErr || !server) return done(startErr || new Error('no server'));
+        new Cache(target).get(server.url('/index.json'), (raw) => {
+          server.stop(() => {
+            assert.ok(raw, 'expected the write to fail');
+            const err = cacheError(raw as Error, target, file) as FsError;
+            assert.notEqual(err, raw);
+            assert.equal(err.cause, raw);
+            assert.ok(err.message.indexOf(target) >= 0, err.message);
+            assert.ok(err.message.indexOf('cachePath') >= 0, err.message);
+            done();
+          });
         });
       });
     });

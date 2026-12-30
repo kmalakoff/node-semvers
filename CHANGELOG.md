@@ -33,3 +33,14 @@ All notable changes to node-semvers are documented here.
 - Refreshed release lists are saved to `~/.node-semvers/cache/v1/`, one copy shared by every project on the machine, instead of inside the installed package. `load` and `loadSync` read whichever is newer, that copy or the one shipped with the package. This fixes `load` failing with `EACCES` or `EROFS` when the package is installed where you cannot write (a root-owned global install, Yarn PnP).
 - The home folder must be writable. If it is read-only or missing, `load` fails whenever a refresh is needed, with an error naming the folder and the `cachePath` option; `loadSync` still reads the shipped copy. Nothing in the home folder is deleted automatically.
 - A response that is not the Node.js release list (a sign-in page, an error body) is now an error and is not saved.
+
+## [1.8.3] - 2026-11-16
+
+### Added
+
+- Node alpha releases are supported: the pre-release suffix is kept in `semver`. An alpha is selected only by its exact version string, never by `lts`, `latest`, a major or a range.
+
+### Changed
+
+- `lts` now means the newest line that has reached its LTS date and is still supported. Before, a line that was due to become LTS counted from its release.
+- `latest` now means the newest line that has reached Current and is still supported, whether or not it is also LTS. Before, LTS lines were excluded.

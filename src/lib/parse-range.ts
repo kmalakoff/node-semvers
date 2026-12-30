@@ -1,6 +1,6 @@
 import type { Version } from '../types.ts';
-import { major, minor } from './keyFunctions.ts';
-import { even, odd } from './lineFunctions.ts';
+import { major, minor } from './key-functions.ts';
+import { even, odd } from './line-functions.ts';
 
 export interface RangeFilters {
   lts: boolean;

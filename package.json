@@ -64,7 +64,7 @@
     "pinkie-promise": "*",
     "rollup": "^5.2.1",
     "ts-dev-stack": "*",
-    "tsds-config": "^1.0.4"
+    "tsds-config": "*"
   },
   "engines": {
     "node": ">=0.8"

@@ -1,11 +1,11 @@
 import assert from 'assert';
 import { execFile } from 'child_process';
 import fs from 'fs';
-import { safeRmSync } from 'fs-remove-compat';
 import NodeVersions from 'node-semvers';
 import os from 'os';
 import path from 'path';
 import url from 'url';
+import { mkdirRecursive, rmRecursive, tmpdir } from '../lib/compat.ts';
 
 // `node -e` defines require and __filename as globals, which a dual build must not mistake for its own CJS module scope
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
@@ -16,7 +16,8 @@ const canImportESM = nodeMajor > 13 || (nodeMajor === 13 && nodeMinor >= 2) || (
 const expected = String(NodeVersions.loadSync()?.resolve('>=20 <21', { range: 'major' }));
 
 // an empty home folder leaves only the cache shipped in the package to answer
-const home = fs.mkdtempSync(path.join(os.tmpdir(), 'node-semvers-home-'));
+const home = path.join(tmpdir(), 'node-eval-home');
+mkdirRecursive(home);
 const env = { ...process.env, HOME: home, USERPROFILE: home };
 
 function evalScript(script: string, cwd: string, callback: (err?: Error) => void, cleanup?: () => void) {
@@ -34,7 +35,7 @@ function evalScript(script: string, cwd: string, callback: (err?: Error) => void
 const body = "var d = m.default || m; out(String(d.loadSync().resolve('>=20 <21', { range: 'major' })));";
 
 describe('node -e', () => {
-  after(() => safeRmSync(home));
+  after(() => rmRecursive(home));
 
   it('cjs build by name', (done) => {
     evalScript(`var m = require('node-semvers'); var out = console.log; ${body}`, root, done);

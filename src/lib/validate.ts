@@ -1,8 +1,8 @@
 import semver from 'semver';
 
 import type { ScheduleRaw, ScheduleRawMap, VersionRaw } from '../types.ts';
-import normalizeSchedule from './normalizeSchedule.ts';
-import normalizeVersion from './normalizeVersion.ts';
+import normalizeSchedule from './normalize-schedule.ts';
+import normalizeVersion from './normalize-version.ts';
 
 function isObject(value: unknown): value is { [key: string]: unknown } {
   return !!value && typeof value === 'object' && Object.prototype.toString.call(value) === '[object Object]';

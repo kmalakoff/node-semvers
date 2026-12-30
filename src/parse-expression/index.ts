@@ -1,9 +1,9 @@
 // biome-ignore lint/suspicious/noShadowRestrictedNames: Legacy
-import isNaN from '../lib/isNaN.ts';
+import isNaN from '../lib/is-na-n.ts';
 import type { ParsedExpression, Schedule } from '../types.ts';
-import isLatestFn from './isLatestFn.ts';
-import isLTSFn from './isLTSFn.ts';
-import schedulesLatest from './schedulesLatest.ts';
+import isLatestFn from './is-latest-fn.ts';
+import isLTSFn from './is-lts-fn.ts';
+import schedulesLatest from './schedules-latest.ts';
 
 export default function parseExpression(this: { schedules: Schedule[] }, expression: string, now: Date): ParsedExpression | null {
   if (expression[0] === 'v' && !isNaN(+expression.substr(1, 1))) expression = expression.substr(1);

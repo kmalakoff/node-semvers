@@ -1,11 +1,11 @@
 import assert from 'assert';
 import path from 'path';
 import { CACHE_FORMAT, SEED_PATH } from '../../../src/constants.ts';
-import cacheFolders from '../../../src/lib/cacheFolders.ts';
+import cacheFolders from '../../../src/lib/cache-folders.ts';
 
 const HOME = path.resolve('/home/someone');
 
-describe('lib/cacheFolders', () => {
+describe('lib/cache-folders', () => {
   it('cachePath means that folder only', () => {
     const folders = cacheFolders('/explicit/folder', HOME);
     assert.equal(folders.cachePath, '/explicit/folder');
